@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marhaban Ya Ramadhan 1447H</title>
+    <style>
+        :root {
+            --emerald: #065f46;
+            --gold: #fbbf24;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--white);
+        }
+
+        /* Animasi Background Partikel */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Card */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--gold); margin-bottom: 10px; font-size: 1.8rem; }
+        p { opacity: 0.9; font-size: 0.95rem; line-height: 1.6; }
+
+        .input-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .captcha-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        #code {
+            font-family: 'Courier New', Courier, monospace;
+            background: var(--gold);
+            color: #000;
+            padding: 8px 15px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            border-radius: 5px;
+            transform: rotate(-2deg);
+        }
+
+        button {
+            background: var(--gold);
+            color: #064e3b;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Tampilan Utama Setelah Login */
+        #main-content { display: none; }
+        
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .time-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px 5px;
+            border-radius: 12px;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .time-item span { display: block; font-size: 24px; font-weight: bold; color: var(--gold); }
+        .time-item small { font-size: 10px; text-transform: uppercase; opacity: 0.7; }
+
+        /* Animasi Lampion */
+        .lantern {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 5px;
+            opacity: 0.3;
+            filter: blur(2px);
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) translateX(0); }
+            100% { transform: translateY(-10vh) translateX(50px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="starContainer"></div>
+
+    <div class="container" id="auth-box">
+        <h1>🌙 Ramadhan Berkah</h1>
+        <p>Mohon verifikasi nama Anda sebelum memasuki majelis digital ini.</p>
+        
+        <div class="input-box">
+            <input type="text" id="userName" placeholder="Nama Lengkap Anda">
+            <div class="captcha-area">
+                <div id="code">B7X2W</div>
+                <input type="text" id="userCaptcha" placeholder="Kode" style="margin:0; width: 100px;">
+            </div>
+        </div>
+        
+        <button onclick="unlock()">Buka Pintu Ramadhan</button>
+    </div>
+
+    <div class="container" id="main-content">
+        <h1 id="welcomeText">Marhaban Ya Ramadhan</h1>
+        <p>Suci hati, bersihkan diri menyambut bulan yang mulia.</p>
+        
+        <div class="timer-grid">
+            <div class="time-item"><span id="d">00</span><small>Hari</small></div>
+            <div class="time-item"><span id="h">00</span><small>Jam</small></div>
+            <div class="time-item"><span id="m">00</span><small>Menit</small></div>
+        </div>
+
+        <div style="font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+            "Barangsiapa berpuasa Ramadhan karena iman dan mengharap pahala, maka diampuni dosa-dosanya yang telah lalu."
+        </div>
+        <button onclick="location.reload()" style="background:transparent; color:white; border: 1px solid white; margin-top:20px; font-size: 0.8rem;">Log Out</button>
+    </div>
+
+    <script>
+        // Membuat animasi lampion acak
+        const starContainer = document.getElementById('starContainer');
+        for(let i=0; i<15; i++) {
+            let lantern = document.createElement('div');
+            lantern.className = 'lantern';
+            lantern.style.left = Math.random() * 100 + 'vw';
+            lantern.style.animationDelay = Math.random() * 10 + 's';
+            lantern.style.width = (Math.random() * 20 + 10) + 'px';
+            starContainer.appendChild(lantern);
+        }
+
+        // Captcha Simple
+        let currentCaptcha = "RMDN" + Math.floor(Math.random() * 99);
+        document.getElementById('code').innerText = currentCaptcha;
+
+        function unlock() {
+            const name = document.getElementById('userName').value;
+            const captcha = document.getElementById('userCaptcha').value.toUpperCase();
+
+            if(name.length < 2) {
+                alert("Tolong masukkan nama yang valid!");
+                return;
+            }
+            if(captcha !== currentCaptcha) {
+                alert("Kode salah, robot dilarang masuk!");
+                return;
+            }
+
+            // Animasi Transisi
+            document.getElementById('auth-box').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('welcomeText').innerText = "Ahlan wa Sahlan, " + name + "!";
+            
+            startTimer();
+        }
+
+        function startTimer() {
+            // Target: 1 Ramadhan 1447 H (Est. 18 Maret 2026)
+            const dest = new Date("March 18, 2026 00:00:00").getTime();
+            
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = dest - now;
+
+                document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('h').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('m').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+</html>
