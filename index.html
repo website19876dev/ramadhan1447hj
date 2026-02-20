@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sambut Ramadhan 1447H</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --accent: #d4af37;
+            --bg: #f0f2f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border-top: 8px solid var(--accent);
+        }
+
+        h2 { color: var(--primary); margin-bottom: 5px; }
+        p { color: #666; font-size: 14px; }
+
+        .input-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        label { font-weight: bold; font-size: 13px; color: var(--primary); }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--accent); }
+
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        #captchaValue {
+            background: #e9ecef;
+            padding: 10px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-decoration: line-through;
+            border-radius: 5px;
+            flex: 1;
+            user-select: none;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover { opacity: 0.9; }
+
+        /* Tampilan Ucapan */
+        #welcome-section { display: none; }
+        
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .timer-box {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .timer-box span { display: block; font-size: 20px; font-weight: bold; }
+        .timer-box label { color: var(--accent); font-size: 10px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div id="auth-section" class="card">
+        <h2>Marhaban Ya Ramadhan</h2>
+        <p>Verifikasi diri Anda untuk masuk</p>
+
+        <div class="input-group">
+            <label>Nama Anda:</label>
+            <input type="text" id="nameInput" placeholder="Contoh: Ahmad">
+        </div>
+
+        <div class="input-group">
+            <label>Buktikan Anda Manusia:</label>
+            <div class="captcha-container">
+                <div id="captchaValue"></div>
+                <button type="button" onclick="generateCaptcha()" style="width: auto; padding: 10px; margin: 0;">🔄</button>
+            </div>
+            <input type="text" id="captchaInput" placeholder="Ketik kode di atas">
+        </div>
+
+        <button onclick="checkAccess()">Masuk Sekarang</button>
+    </div>
+
+    <div id="welcome-section" class="card">
+        <h2 id="greeting"></h2>
+        <p>Menuju Bulan Suci Ramadhan 1447H</p>
+        
+        <div class="countdown">
+            <div class="timer-box"><span id="days">0</span><label>Hari</label></div>
+            <div class="timer-box"><span id="hours">0</span><label>Jam</label></div>
+            <div class="timer-box"><span id="mins">0</span><label>Menit</label></div>
+        </div>
+
+        <p style="font-style: italic; margin-top: 20px;">"Semoga Allah memberkahi kita di bulan yang suci ini."</p>
+        <button onclick="location.reload()" style="background: #ccc; color: #333;">Keluar</button>
+    </div>
+
+    <script>
+        let currentCaptcha = "";
+
+        // Fungsi buat Kode Captcha
+        function generateCaptcha() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Tanpa I dan 0 agar tidak bingung
+            currentCaptcha = "";
+            for (let i = 0; i < 5; i++) {
+                currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById("captchaValue").innerText = currentCaptcha;
+        }
+
+        // Jalankan saat pertama buka
+        window.onload = generateCaptcha;
+
+        function checkAccess() {
+            const name = document.getElementById("nameInput").value.trim();
+            const input = document.getElementById("captchaInput").value.trim().toUpperCase();
+
+            if (!name) {
+                alert("Masukkan nama dulu ya!");
+                return;
+            }
+
+            if (input !== currentCaptcha) {
+                alert("Kode verifikasi salah!");
+                generateCaptcha();
+                return;
+            }
+
+            // Transisi Tampilan
+            document.getElementById("auth-section").style.display = "none";
+            document.getElementById("welcome-section").style.display = "block";
+            document.getElementById("greeting").innerText = "Selamat Datang, " + name + "!";
+            
+            startCountdown();
+        }
+
+        function startCountdown() {
+            // Prediksi Ramadhan (Sekitar 18 Maret 2026 untuk 1447H)
+            const targetDate = new Date("March 18, 2026 00:00:00").getTime();
+
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                document.getElementById("days").innerText = d > 0 ? d : 0;
+                document.getElementById("hours").innerText = h > 0 ? h : 0;
+                document.getElementById("mins").innerText = m > 0 ? m : 0;
+            }, 1000);
+        }
+    </script>
+</body>
+  </html>
+</html>
